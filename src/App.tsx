@@ -1,22 +1,24 @@
 import React from 'react';
+import { Box, Grommet } from 'grommet';
+import { theme } from './theme';
+import NavBar from './components/NavBar';
+import ProductList from './modules/product/ProductList';
+import { Route, Routes } from 'react-router-dom';
+import Login from './modules/auth/Login';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Grommet theme={theme} full>
+      <Box fill direction="column">
+        <NavBar />
+        <Box>
+          <Routes>
+            <Route path="/" element={<ProductList />} />
+            <Route path="/login" element={<Login />} />
+          </Routes>
+        </Box>
+      </Box>
+    </Grommet>
   );
 }
 
