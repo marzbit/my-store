@@ -1,0 +1,90 @@
+[
+  {
+    "id": "123",
+    "name": "Shoes",
+    "brand": "Nike",
+    "category": "Clothing",
+    "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
+    "description": "Some description",
+    "price": 130,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "124",
+    "name": "Pants",
+    "brand": "Nike",
+    "category": "Clothing",
+    "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
+    "description": "Some description",
+    "price": 50,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "125",
+    "name": "Shirt",
+    "brand": "Nike",
+    "category": "Clothing",
+    "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
+    "description": "Some description",
+    "price": 20,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "126",
+    "name": "Jacket",
+    "brand": "Nike",
+    "category": "Clothing",
+    "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
+    "description": "Some description",
+    "price": 70,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "127",
+    "name": "Belt",
+    "brand": "Nike",
+    "category": "Accessories",
+    "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
+    "description": "Some description",
+    "price": 20,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "128",
+    "name": "Wallet",
+    "brand": "Nike",
+    "category": "Accessories",
+    "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
+    "description": "Some description",
+    "price": 50,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "129",
+    "name": "Watch",
+    "brand": "Nike",
+    "category": "Accessories",
+    "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
+    "description": "Some description",
+    "price": 80,
+    "currency": "USD",
+    "available": true
+  },
+  {
+    "id": "120",
+    "name": "Purse",
+    "brand": "Nike",
+    "category": "Accessories",
+    "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
+    "description": "Some description",
+    "price": 60,
+    "currency": "USD",
+    "available": true
+  }
+]
