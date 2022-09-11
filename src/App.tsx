@@ -7,10 +7,21 @@ import { Route, Routes } from 'react-router-dom';
 import Login from './modules/auth/Login';
 
 function App() {
+  const user = {
+    id: '12345',
+    firstName: 'John',
+    lastName: 'Dole',
+    title: 'CEO',
+    avatar: '//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80'
+  };
+
+  const handleOptionSelected = (option: any) => {
+    console.log('Selected: ', option);
+  };
   return (
     <Grommet theme={theme} full>
       <Box fill direction="column">
-        <NavBar />
+        <NavBar loggedUser={user} onOptionSelected={handleOptionSelected} />
         <Box>
           <Routes>
             <Route path="/" element={<ProductList />} />
