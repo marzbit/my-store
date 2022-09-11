@@ -1,16 +1,23 @@
-import { Box } from 'grommet';
+import { Grid } from 'grommet';
 import React from 'react';
+import ProductCard from './ProductCard';
+import { ProductListContainer } from './ProductList.styles';
 import products from './products.json';
 
 const ProductList = () => {
   return (
-    <Box>
-      <ul>
-        {products.map((item) => (
-          <li key={item.id}>{item.name}</li>
+    <ProductListContainer fill gap="medium" basis="full">
+      <Grid
+        rows="medium"
+        columns={{ count: 3, size: 'auto' }}
+        gap="large"
+        alignSelf="stretch"
+      >
+        {products.map((item, idx) => (
+          <ProductCard product={item} key={idx} />
         ))}
-      </ul>
-    </Box>
+      </Grid>
+    </ProductListContainer>
   );
 };
 

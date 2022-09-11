@@ -10,17 +10,18 @@ import {
   TextInput
 } from 'grommet';
 import React, { useState } from 'react';
+import { LoginContainer } from './Login.styles';
 
 function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
 
   const loginUser = () => {
-    console.log('logged');
+    console.log('logged: ', username);
   };
 
   return (
-    <Box fill pad="large">
+    <LoginContainer fill>
       <Card pad="small" background="white" alignSelf="center">
         <CardHeader>
           <Heading size="small">Login</Heading>
@@ -48,7 +49,7 @@ function Login() {
           </Form>
         </CardBody>
       </Card>
-    </Box>
+    </LoginContainer>
   );
 }
 
