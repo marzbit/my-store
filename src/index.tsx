@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import App from './App';
+import { AppProvider } from './context/AppContext';
 import { ProductProvider } from './context/ProductContext';
 import reportWebVitals from './reportWebVitals';
 
@@ -11,9 +12,11 @@ const root = ReactDOM.createRoot(
 root.render(
   <React.StrictMode>
     <BrowserRouter>
-      <ProductProvider>
-        <App />
-      </ProductProvider>
+      <AppProvider>
+        <ProductProvider>
+          <App />
+        </ProductProvider>
+      </AppProvider>
     </BrowserRouter>
   </React.StrictMode>
 );

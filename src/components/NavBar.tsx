@@ -1,6 +1,7 @@
 import { Anchor, Box, DropButton, Header, Image, Nav, Text } from 'grommet';
 import { Down } from 'grommet-icons';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
+import { AppContext } from '../context/AppContext';
 import {
   AvatarContainer,
   ButtonBox,
@@ -9,7 +10,9 @@ import {
   OptionText
 } from './NavBar.styles';
 
-const NavBar = ({ loggedUser, onOptionSelected }: any) => {
+const NavBar = ({ onOptionSelected }: any) => {
+  const { loggedUser } = useContext(AppContext);
+
   const [btnProductsSelected, setBtnProductsSelected] = useState(true);
   const [btnUsersSelected, setBtnUsersSelected] = useState(false);
 
