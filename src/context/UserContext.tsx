@@ -5,7 +5,6 @@ interface UserType {
   userId: string;
   firstName: string;
   lastName: string;
-  title: string;
   avatar: string;
   role: string;
   phoneNumber: string;
@@ -25,7 +24,6 @@ const initialSelectedUser = {
   userId: '',
   firstName: '',
   lastName: '',
-  title: '',
   avatar: '',
   role: '',
   phoneNumber: '',

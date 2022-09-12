@@ -85,12 +85,12 @@ const NavBar = ({ onOptionSelected }: any) => {
         gap="small"
       >
         <Anchor
-          label={<OptionText>Login</OptionText>}
+          label={<OptionText>Sign In</OptionText>}
           weight="normal"
           onClick={() => handleSession('login')}
         />
         <Anchor
-          label={<OptionText>Logout</OptionText>}
+          label={<OptionText>Sign Out</OptionText>}
           weight="normal"
           onClick={() => handleSession('logout')}
         />
@@ -157,7 +157,7 @@ const NavBar = ({ onOptionSelected }: any) => {
                   {loggedUser.firstName} {loggedUser.lastName}
                 </Text>
                 <Text size="12px" weight="bold">
-                  {loggedUser.title}
+                  {loggedUser.role}
                 </Text>
               </Box>
             </Box>

@@ -1,54 +1,28 @@
-import {
-  Box,
-  Button,
-  Card,
-  CardBody,
-  CardHeader,
-  Form,
-  FormField,
-  Heading,
-  TextInput
-} from 'grommet';
+import { Box, Image, Tab, Tabs } from 'grommet';
 import React, { useState } from 'react';
-import { LoginContainer } from './Login.styles';
+import { LoginContainer, TabContainer } from './Login.styles';
+import Register from './Register';
+import SignIn from './SignIn';
 
 function Login() {
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-
-  const loginUser = () => {
-    console.log('logged: ', username);
-  };
+  const [index, setIndex] = useState(0);
+  const onActive = (nextIndex: number) => setIndex(nextIndex);
 
   return (
-    <LoginContainer fill>
-      <Card pad="small" background="white" alignSelf="center">
-        <CardHeader>
-          <Heading size="small">Login</Heading>
-        </CardHeader>
-        <CardBody>
-          <Form>
-            <FormField>
-              <TextInput
-                placeholder="Username"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-              />
-            </FormField>
-            <FormField>
-              <TextInput
-                placeholder="Password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </FormField>
-            <Box direction="row">
-              <Button primary label="Login" onClick={loginUser} />
-            </Box>
-          </Form>
-        </CardBody>
-      </Card>
+    <LoginContainer fill gap="large">
+      <Box>
+        <Image src="myStore_logo_dark.svg" height="60px" />
+      </Box>
+      <TabContainer elevation="medium" fill>
+        <Tabs activeIndex={index} onActive={onActive} flex="grow" margin="none">
+          <Tab title="Sign In">
+            <SignIn />
+          </Tab>
+          <Tab title="Register">
+            <Register />
+          </Tab>
+        </Tabs>
+      </TabContainer>
     </LoginContainer>
   );
 }

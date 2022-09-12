@@ -37,10 +37,10 @@ const UserCard = ({ user }: any) => {
           </HeaderText>
           <Box direction="row" gap="medium">
             <Text size="xsmall">
-              <strong>Title:</strong> {user.title}
+              <strong>Role:</strong> {user.role}
             </Text>
             <Text size="xsmall">
-              <strong>Role:</strong> {user.role}
+              <strong>Phone:</strong> {user.phoneNumber}
             </Text>
           </Box>
           <Text size="xsmall">

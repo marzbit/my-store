@@ -37,7 +37,7 @@ function App() {
 
         <Box>
           <Routes>
-            <Route path="/" element={<ProductList />} />
+            <Route path="/" element={<Login />} />
             <Route path="/productlist" element={<ProductList />} />
             <Route path="/productadd" element={<ProductAdd />} />
             <Route path="/userlist" element={<UserList />} />

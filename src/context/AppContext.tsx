@@ -4,7 +4,6 @@ interface UserType {
   userId: string;
   firstName: string;
   lastName: string;
-  title: string;
   avatar: string;
   role: string;
   phoneNumber: string;
@@ -20,9 +19,8 @@ const initialLoggedUser = {
   userId: '12345',
   firstName: 'John',
   lastName: 'Dole',
-  title: 'Manager',
   avatar: '//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80',
-  role: 'admin',
+  role: 'Admin',
   phoneNumber: '123456789',
   email: 'john@mystore.io'
 };

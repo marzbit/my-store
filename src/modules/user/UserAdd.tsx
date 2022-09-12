@@ -26,78 +26,53 @@ const UserAdd = () => {
         >
           <Box>
             <Box gap="xsmall">
-              <Box direction="row" gap="small">
-                <Box gap="xsmall" basis="50%">
-                  <Text>
-                    <strong>First Name:</strong>
-                  </Text>
-                  <FormField
-                    name="firstName"
-                    required
-                    validate={[
-                      {
-                        regexp: /^[a-z]/i,
-                        message: 'first name, only letters'
-                      },
-                      (firstName) => {
-                        if (firstName && firstName.length === 1)
-                          return 'first name, must be >1 character';
-                        return undefined;
-                      }
-                    ]}
-                  >
-                    <TextInput name="firstName" placeholder="First Name" />
-                  </FormField>
-                </Box>
-                <Box gap="xsmall" basis="50%">
-                  <Text>
-                    <strong>Last Name:</strong>
-                  </Text>
-                  <FormField
-                    name="lastName"
-                    required
-                    validate={[
-                      {
-                        regexp: /^[a-z]/i,
-                        message: 'last name, only letters'
-                      },
-                      (lastName) => {
-                        if (lastName && lastName.length === 1)
-                          return 'last name, must be >1 character';
-                        return undefined;
-                      }
-                    ]}
-                  >
-                    <TextInput name="lastName" placeholder="Last Name" />
-                  </FormField>
-                </Box>
-              </Box>
+              <Text>
+                <strong>First Name:</strong>
+              </Text>
+              <FormField
+                name="firstName"
+                required
+                validate={[
+                  {
+                    regexp: /^[a-z]/i,
+                    message: 'first name, only letters'
+                  },
+                  (firstName) => {
+                    if (firstName && firstName.length === 1)
+                      return 'first name, must be >1 character';
+                    return undefined;
+                  }
+                ]}
+              >
+                <TextInput name="firstName" placeholder="First Name" />
+              </FormField>
+            </Box>
+
+            <Box gap="xsmall">
+              <Text>
+                <strong>Last Name:</strong>
+              </Text>
+              <FormField
+                name="lastName"
+                required
+                validate={[
+                  {
+                    regexp: /^[a-z]/i,
+                    message: 'last name, only letters'
+                  },
+                  (lastName) => {
+                    if (lastName && lastName.length === 1)
+                      return 'last name, must be >1 character';
+                    return undefined;
+                  }
+                ]}
+              >
+                <TextInput name="lastName" placeholder="Last Name" />
+              </FormField>
             </Box>
 
             <Box gap="xsmall">
               <Box direction="row" gap="small">
-                <Box gap="xsmall" basis="50%">
-                  <Text>
-                    <strong>Title:</strong>
-                  </Text>
-                  <FormField
-                    name="title"
-                    required
-                    validate={[
-                      {
-                        regexp: /^[a-z]/i,
-                        message: 'title, only letters'
-                      },
-                      (title) => {
-                        if (title && title.length === 1)
-                          return 'title, must be >1 character';
-                        return undefined;
-                      }
-                    ]}
-                  >
-                    <TextInput name="title" placeholder="Title" />
-                  </FormField>
-                </Box>
                 <Box gap="xsmall" basis="50%">
                   <Text>
                     <strong>Role:</strong>
@@ -110,28 +85,26 @@ const UserAdd = () => {
                     />
                   </FormField>
                 </Box>
+                <Box gap="xsmall" basis="50%">
+                  <Text>
+                    <strong>Phone Number:</strong>
+                  </Text>
+                  <FormField
+                    name="phoneNumber"
+                    validate={[
+                      {
+                        regexp: /^[0-9]{8,11}$/,
+                        message: 'phone number, should be a valid number'
+                      }
+                    ]}
+                  >
+                    <TextInput
+                      name="phoneNumber"
+                      placeholder="Enter a Phone number"
+                    />
+                  </FormField>
+                </Box>
               </Box>
-            </Box>
-
-            <Box gap="xsmall">
-              <Text>
-                <strong>Phone Number:</strong>
-              </Text>
-              <FormField
-                name="phoneNumber"
-                required
-                validate={[
-                  {
-                    regexp: /^[0-9]{8,11}$/,
-                    message: 'phone number, should be a valid number'
-                  }
-                ]}
-              >
-                <TextInput
-                  name="phoneNumber"
-                  placeholder="Enter a Phone number"
-                />
-              </FormField>
             </Box>
 
             <Box gap="xsmall">
@@ -140,6 +113,7 @@ const UserAdd = () => {
               </Text>
               <FormField
                 name="email"
+                required
                 validate={[
                   {
                     regexp: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
