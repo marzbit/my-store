@@ -9,14 +9,12 @@ import {
   TextInput
 } from 'grommet';
 import React, { useState } from 'react';
+import Header from '../../components/Header';
 import {
   FormContainer,
   PictureAvatar,
   PictureBox,
-  ProdAddContainer,
-  TitleBigText,
-  TitleSmallText,
-  VerticalLine
+  ProdAddContainer
 } from './ProductAdd.styles';
 
 const ProductAdd = () => {
@@ -28,13 +26,7 @@ const ProductAdd = () => {
 
   return (
     <ProdAddContainer fill gap="large">
-      <Box background="background" direction="row" gap="small" flex="shrink">
-        <VerticalLine />
-        <Box direction="row" gap="xsmall">
-          <TitleSmallText>Product</TitleSmallText>
-          <TitleBigText>Add</TitleBigText>
-        </Box>
-      </Box>
+      <Header firstText="Product" secondText="Add" />
       <FormContainer elevation="medium" fill>
         <Form
           value={value}

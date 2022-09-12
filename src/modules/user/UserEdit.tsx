@@ -1,13 +1,9 @@
 import React, { useContext, useState } from 'react';
 import { Box, Button, Form, FormField, Select, Text, TextInput } from 'grommet';
-import {
-  OuterModalContainer,
-  TitleBigText,
-  TitleSmallText,
-  VerticalLine
-} from './UserEdit.styles';
+import { OuterModalContainer } from './UserEdit.styles';
 import { UserContext } from '../../context/UserContext';
 import { FormClose } from 'grommet-icons';
+import Header from '../../components/Header';
 
 const UserEdit = ({ onSubmit }: any) => {
   const { selectedUser, setShowEditForm } = useContext(UserContext);
@@ -41,13 +37,8 @@ const UserEdit = ({ onSubmit }: any) => {
         elevation="small"
         gap="large"
       >
-        <Box background="background" direction="row" gap="small" flex="shrink">
-          <VerticalLine />
-          <Box direction="row" gap="xsmall">
-            <TitleSmallText>User</TitleSmallText>
-            <TitleBigText>Edit</TitleBigText>
-          </Box>
-        </Box>
+        <Header firstText="User" secondText="Edit" />
+
         <Form
           value={value}
           onReset={(event) => console.log(event)}
@@ -55,7 +46,6 @@ const UserEdit = ({ onSubmit }: any) => {
           onChange={(nextValue, { touched }) => {
             setValue(nextValue);
           }}
-          messages={{ required: 'dato requerido' }}
         >
           <Box>
             <Box gap="xsmall">

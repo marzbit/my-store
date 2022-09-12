@@ -1,4 +1,4 @@
-import { Avatar, Box, Text } from 'grommet';
+import { Avatar, Box } from 'grommet';
 import styled from 'styled-components';
 
 export const ProdAddContainer = styled(Box)`
@@ -31,26 +31,4 @@ export const PictureAvatar = styled(Avatar)`
   border-radius: 8px;
   height: 150px;
   width: 150px;
-`;
-
-export const VerticalLine = styled.div`
-  border-left: 3px solid #2d2d2d;
-  height: 40px;
-`;
-
-export const TitleSmallText = styled(Text)`
-  font-size: 20px;
-  line-height: 0px;
-  padding-top: 10px;
-  padding-bottom: 0px;
-  color: #000000;
-`;
-
-export const TitleBigText = styled(Text)`
-  font-size: 25px;
-  line-height: 0px;
-  font-weight: 700;
-  padding-top: 10px;
-  padding-bottom: 0px;
-  color: #000000;
 `;

@@ -102,9 +102,11 @@ const NavBar = ({ onOptionSelected }: any) => {
     if (button === 'products') {
       setBtnProductsSelected(true);
       setBtnUsersSelected(false);
+      onOptionSelected('productList');
     } else if (button === 'users') {
       setBtnUsersSelected(true);
       setBtnProductsSelected(false);
+      onOptionSelected('userList');
     }
   };
 

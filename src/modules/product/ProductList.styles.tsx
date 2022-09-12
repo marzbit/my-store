@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import { Avatar, Box, Button, Text } from 'grommet';
+import { Avatar, Box, Button } from 'grommet';
 
 export const ProductListContainer = styled(Box)`
   padding-left: 4%;
@@ -32,26 +32,4 @@ export const LittleButton = styled(Button)`
   padding-right: 0px;
   padding-top: 7px;
   padding-bottom: 0px;
-`;
-
-export const VerticalLine = styled.div`
-  border-left: 3px solid #2d2d2d;
-  height: 40px;
-`;
-
-export const TitleSmallText = styled(Text)`
-  font-size: 20px;
-  line-height: 0px;
-  padding-top: 10px;
-  padding-bottom: 0px;
-  color: #000000;
-`;
-
-export const TitleBigText = styled(Text)`
-  font-size: 25px;
-  line-height: 0px;
-  font-weight: 700;
-  padding-top: 10px;
-  padding-bottom: 0px;
-  color: #000000;
 `;

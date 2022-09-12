@@ -1,12 +1,7 @@
 import { Box, Button, Form, FormField, Select, Text, TextInput } from 'grommet';
 import React, { useState } from 'react';
-import {
-  FormContainer,
-  UserAddContainer,
-  TitleBigText,
-  TitleSmallText,
-  VerticalLine
-} from './UserAdd.styles';
+import Header from '../../components/Header';
+import { FormContainer, UserAddContainer } from './UserAdd.styles';
 
 const UserAdd = () => {
   const [value, setValue] = useState({});
@@ -19,13 +14,7 @@ const UserAdd = () => {
 
   return (
     <UserAddContainer fill gap="large">
-      <Box background="background" direction="row" gap="small" flex="shrink">
-        <VerticalLine />
-        <Box direction="row" gap="xsmall">
-          <TitleSmallText>User</TitleSmallText>
-          <TitleBigText>Add</TitleBigText>
-        </Box>
-      </Box>
+      <Header firstText="User" secondText="Add" />
       <FormContainer elevation="medium" fill>
         <Form
           value={value}
@@ -34,7 +23,6 @@ const UserAdd = () => {
           onChange={(nextValue, { touched }) => {
             setValue(nextValue);
           }}
-          messages={{ required: 'dato requerido' }}
         >
           <Box>
             <Box gap="xsmall">

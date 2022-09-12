@@ -5,13 +5,11 @@ import {
   LittleButton,
   PictureAvatar,
   PictureBox,
-  ProductListContainer,
-  TitleBigText,
-  TitleSmallText,
-  VerticalLine
+  ProductListContainer
 } from './ProductList.styles';
 import ProductEdit from './ProductEdit';
 import { ProductContext } from '../../context/ProductContext';
+import Header from '../../components/Header';
 
 const ProductList = () => {
   const {
@@ -93,13 +91,7 @@ const ProductList = () => {
       )}
 
       <ProductListContainer fill gap="large">
-        <Box background="background" direction="row" gap="small" flex="shrink">
-          <VerticalLine />
-          <Box direction="row" gap="xsmall">
-            <TitleSmallText>Product</TitleSmallText>
-            <TitleBigText>List</TitleBigText>
-          </Box>
-        </Box>
+        <Header firstText="Product" secondText="List" />
         <Box
           fill
           pad={{ vertical: 'small', horizontal: 'none' }}

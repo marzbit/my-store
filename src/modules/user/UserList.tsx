@@ -1,14 +1,10 @@
 import React, { useContext } from 'react';
 import { Box, Grid, Layer } from 'grommet';
-import {
-  TitleBigText,
-  TitleSmallText,
-  UserListContainer,
-  VerticalLine
-} from './UserList.styles';
+import { UserListContainer } from './UserList.styles';
 import UserCard from './UserCard';
 import UserEdit from './UserEdit';
 import { UserContext } from '../../context/UserContext';
+import Header from '../../components/Header';
 
 function UserList() {
   const { userList, showEditForm, setShowEditForm } = useContext(UserContext);
@@ -27,13 +23,7 @@ function UserList() {
         </Layer>
       )}
       <UserListContainer fill gap="large">
-        <Box background="background" direction="row" gap="small" flex="shrink">
-          <VerticalLine />
-          <Box direction="row" gap="xsmall">
-            <TitleSmallText>User</TitleSmallText>
-            <TitleBigText>List</TitleBigText>
-          </Box>
-        </Box>
+        <Header firstText="User" secondText="List" />
         <Box
           pad={{
             top: 'medium'

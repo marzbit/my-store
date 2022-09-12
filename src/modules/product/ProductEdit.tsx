@@ -16,6 +16,7 @@ import {
   PictureBox
 } from './ProductEdit.styles';
 import { ProductContext } from '../../context/ProductContext';
+import Header from '../../components/Header';
 
 const ProductEdit = ({ onSubmit }: any) => {
   const { selectedProduct, setShowProdEditForm } = useContext(ProductContext);
@@ -41,8 +42,11 @@ const ProductEdit = ({ onSubmit }: any) => {
         background="white"
         alignSelf="center"
         elevation="small"
+        gap="large"
         // border={{ color: 'brand', size: 'xsmall' }}
       >
+        <Header firstText="Product" secondText="Edit" />
+
         <Form
           value={value}
           onReset={(event) => console.log(event)}
