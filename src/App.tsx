@@ -6,6 +6,7 @@ import ProductList from './modules/product/ProductList';
 import { Route, Routes, useNavigate } from 'react-router-dom';
 import Login from './modules/auth/Login';
 import ProductAdd from './modules/product/ProductAdd';
+import UserList from './modules/user/UserList';
 
 function App() {
   let navigate = useNavigate();
@@ -38,6 +39,7 @@ function App() {
             <Route path="/" element={<ProductList />} />
             <Route path="/productlist" element={<ProductList />} />
             <Route path="/productadd" element={<ProductAdd />} />
+            <Route path="/userlist" element={<UserList />} />
             <Route path="/login" element={<Login />} />
           </Routes>
         </Box>
