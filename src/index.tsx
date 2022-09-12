@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import { AppProvider } from './context/AppContext';
 import { ProductProvider } from './context/ProductContext';
+import { UserProvider } from './context/UserContext';
 import reportWebVitals from './reportWebVitals';
 
 const root = ReactDOM.createRoot(
@@ -14,7 +15,9 @@ root.render(
     <BrowserRouter>
       <AppProvider>
         <ProductProvider>
-          <App />
+          <UserProvider>
+            <App />
+          </UserProvider>
         </ProductProvider>
       </AppProvider>
     </BrowserRouter>

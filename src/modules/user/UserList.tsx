@@ -1,5 +1,5 @@
 import React, { useContext } from 'react';
-import { Box, Grid } from 'grommet';
+import { Box, Grid, Layer } from 'grommet';
 import {
   TitleBigText,
   TitleSmallText,
@@ -7,13 +7,25 @@ import {
   VerticalLine
 } from './UserList.styles';
 import UserCard from './UserCard';
+import UserEdit from './UserEdit';
 import { UserContext } from '../../context/UserContext';
 
 function UserList() {
-  const { userList } = useContext(UserContext);
+  const { userList, showEditForm, setShowEditForm } = useContext(UserContext);
+
+  const handleSubmitUserEdit = (values: any) => {};
 
   return (
     <>
+      {showEditForm && (
+        <Layer
+          style={{ backgroundColor: 'transparent' }}
+          onEsc={() => setShowEditForm(false)}
+          onClickOutside={() => setShowEditForm(false)}
+        >
+          <UserEdit onSubmit={handleSubmitUserEdit} />
+        </Layer>
+      )}
       <UserListContainer fill gap="large">
         <Box background="background" direction="row" gap="small" flex="shrink">
           <VerticalLine />

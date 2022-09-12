@@ -10,13 +10,16 @@ import {
 import { UserContext } from '../../context/UserContext';
 
 const UserCard = ({ user }: any) => {
-  const { setSelectedUser } = useContext(UserContext);
+  const { setSelectedUser, setShowEditForm } = useContext(UserContext);
 
-  const handleUserEdit = (currentUser: any) => {
-    setSelectedUser(currentUser);
+  const handleUserEdit = (user: any) => {
+    console.log('userEdit: ', user);
+    setSelectedUser(user);
+    setShowEditForm(true);
   };
 
   const handleUserDelete = (currentUser: any) => {
+    console.log('userDelete');
     setSelectedUser(currentUser);
   };
 
