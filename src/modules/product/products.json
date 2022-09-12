@@ -3,96 +3,80 @@
     "id": "123",
     "name": "Shoes",
     "brand": "Nike",
-    "color": "Black",
     "category": "Clothing",
     "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
     "description": "Some description",
     "price": 130,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "124",
     "name": "Pants",
     "brand": "Nike",
-    "color": "Black",
     "category": "Clothing",
     "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
     "description": "Some description",
     "price": 50,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "125",
     "name": "Shirt",
     "brand": "Nike",
-    "color": "Black",
     "category": "Clothing",
     "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
     "description": "Some description",
     "price": 20,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "126",
     "name": "Jacket",
     "brand": "Nike",
-    "color": "Black",
     "category": "Clothing",
     "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
     "description": "Some description",
     "price": 70,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "127",
     "name": "Belt",
     "brand": "Nike",
-    "color": "Black",
     "category": "Accessories",
     "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
     "description": "Some description",
     "price": 20,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "128",
     "name": "Wallet",
     "brand": "Nike",
-    "color": "Black",
     "category": "Accessories",
     "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
     "description": "Some description",
     "price": 50,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "129",
     "name": "Watch",
     "brand": "Nike",
-    "color": "Black",
     "category": "Accessories",
     "picture": "//v2.grommet.io/assets/Wilderpeople_Ricky.jpg",
     "description": "Some description",
     "price": 80,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   },
   {
     "id": "120",
     "name": "Purse",
     "brand": "Nike",
-    "color": "Black",
     "category": "Accessories",
     "picture": "//s.gravatar.com/avatar/b7fb138d53ba0f573212ccce38a7c43b?s=80",
     "description": "Some description",
     "price": 60,
-    "currency": "USD",
-    "available": true
+    "currency": "USD"
   }
 ]

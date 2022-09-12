@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import {
   Box,
   Button,
@@ -15,12 +15,15 @@ import {
   PictureAvatar,
   PictureBox
 } from './ProductEdit.styles';
+import { ProductContext } from '../../context/ProductContext';
 
-const ProductEdit = ({ product, onSubmit, onCloseEditModal }: any) => {
+const ProductEdit = ({ onSubmit }: any) => {
+  const { selectedProduct, setShowProdEditForm } = useContext(ProductContext);
+
   const initialValues = {
-    productName: product.name,
-    description: product.description,
-    price: product.price
+    productName: selectedProduct.name,
+    description: selectedProduct.description,
+    price: selectedProduct.price
   };
 
   const [value, setValue] = useState(initialValues);
@@ -28,7 +31,7 @@ const ProductEdit = ({ product, onSubmit, onCloseEditModal }: any) => {
   return (
     <OuterModalContainer elevation="large">
       <Box pad={{ bottom: 'xsmall' }} alignSelf="end">
-        <Button onClick={() => onCloseEditModal}>
+        <Button onClick={() => setShowProdEditForm(false)}>
           <FormClose />
         </Button>
       </Box>
@@ -38,7 +41,7 @@ const ProductEdit = ({ product, onSubmit, onCloseEditModal }: any) => {
         background="white"
         alignSelf="center"
         elevation="small"
-        border={{ color: 'brand', size: 'xsmall' }}
+        // border={{ color: 'brand', size: 'xsmall' }}
       >
         <Form
           value={value}
@@ -125,7 +128,7 @@ const ProductEdit = ({ product, onSubmit, onCloseEditModal }: any) => {
                   <strong>Picture:</strong>
                 </Text>
                 <PictureBox>
-                  <PictureAvatar src={product.picture} />
+                  <PictureAvatar src={selectedProduct.picture} />
                 </PictureBox>
               </Box>
               <Box alignSelf="center">
@@ -155,7 +158,7 @@ const ProductEdit = ({ product, onSubmit, onCloseEditModal }: any) => {
               <Box alignSelf="center" basis="50%" pad={{ right: 'large' }}>
                 <Button
                   label="Cancel"
-                  onClick={() => onCloseEditModal}
+                  onClick={() => setShowProdEditForm(false)}
                 ></Button>
               </Box>
             </Box>

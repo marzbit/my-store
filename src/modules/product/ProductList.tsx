@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useContext } from 'react';
 import { Box, DataTable, Layer, Text } from 'grommet';
 import { FormEdit, FormTrash } from 'grommet-icons';
 import {
@@ -10,12 +10,16 @@ import {
   TitleSmallText,
   VerticalLine
 } from './ProductList.styles';
-import products from './products.json';
 import ProductEdit from './ProductEdit';
+import { ProductContext } from '../../context/ProductContext';
 
 const ProductList = () => {
-  const [showProdEditForm, setShowProdEditForm] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState({});
+  const {
+    productList,
+    setSelectedProduct,
+    showProdEditForm,
+    setShowProdEditForm
+  } = useContext(ProductContext);
 
   const headerColumns = [
     {
@@ -40,14 +44,6 @@ const ProductList = () => {
       header: (
         <Text>
           <strong>Description</strong>
-        </Text>
-      )
-    },
-    {
-      property: 'color',
-      header: (
-        <Text>
-          <strong>Color</strong>
         </Text>
       )
     },
@@ -79,9 +75,8 @@ const ProductList = () => {
     console.log('delete: ', product);
   };
 
-  const handleSubmitProductEdit = () => {};
-
-  const handleCloseModal = () => {
+  const handleSubmitProductEdit = (values: any) => {
+    console.log('submit values: ', values);
     setShowProdEditForm(false);
   };
 
@@ -93,11 +88,7 @@ const ProductList = () => {
           onEsc={() => setShowProdEditForm(false)}
           onClickOutside={() => setShowProdEditForm(false)}
         >
-          <ProductEdit
-            product={selectedProduct}
-            onSubmit={handleSubmitProductEdit}
-            onCloseEditModal={handleCloseModal}
-          />
+          <ProductEdit onSubmit={handleSubmitProductEdit} />
         </Layer>
       )}
 
@@ -116,11 +107,11 @@ const ProductList = () => {
           alignSelf="center"
           basis="full"
           elevation="medium"
-          border={{ color: 'brand', size: 'xsmall' }}
+          // border={{ color: 'brand', size: 'xsmall' }}
         >
           <DataTable
             columns={headerColumns}
-            data={products.map((item, idx) => {
+            data={productList.map((item, idx) => {
               return {
                 picture: (
                   <PictureBox>
@@ -129,7 +120,6 @@ const ProductList = () => {
                 ),
                 name: item.name,
                 description: item.description,
-                color: item.color,
                 price: `${item.price} ${item.currency}`,
                 options: (
                   <Box direction="row">
