@@ -5,6 +5,7 @@ import NavBar from './components/NavBar';
 import ProductList from './modules/product/ProductList';
 import { Route, Routes } from 'react-router-dom';
 import Login from './modules/auth/Login';
+import ProductAdd from './modules/product/ProductAdd';
 
 function App() {
   const user = {
@@ -25,6 +26,8 @@ function App() {
         <Box>
           <Routes>
             <Route path="/" element={<ProductList />} />
+            <Route path="/productlist" element={<ProductList />} />
+            <Route path="/productadd" element={<ProductAdd />} />
             <Route path="/login" element={<Login />} />
           </Routes>
         </Box>
