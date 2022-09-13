@@ -21,10 +21,10 @@ export const theme = deepMerge(grommet, {
       'active-text': 'text'
     },
     font: {
-      family: 'Montserrat',
-      style: 'normal',
-      size: '18px',
-      height: '20px'
+      family: 'Roboto',
+      // style: 'normal',
+      size: '15px',
+      height: '17px'
     }
   },
   tab: {

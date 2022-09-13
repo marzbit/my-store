@@ -33,15 +33,47 @@ function App() {
   return (
     <Grommet theme={theme} full>
       <Box fill direction="column">
-        <NavBar onOptionSelected={handleOptionSelected} />
+        {/* <NavBar onOptionSelected={handleOptionSelected} /> */}
 
         <Box>
           <Routes>
             <Route path="/" element={<Login />} />
-            <Route path="/productlist" element={<ProductList />} />
-            <Route path="/productadd" element={<ProductAdd />} />
-            <Route path="/userlist" element={<UserList />} />
-            <Route path="/useradd" element={<UserAdd />} />
+            <Route
+              path="/productlist"
+              element={
+                <>
+                  <NavBar onOptionSelected={handleOptionSelected} />
+                  <ProductList />
+                </>
+              }
+            />
+            <Route
+              path="/productadd"
+              element={
+                <>
+                  <NavBar onOptionSelected={handleOptionSelected} />
+                  <ProductAdd />
+                </>
+              }
+            />
+            <Route
+              path="/userlist"
+              element={
+                <>
+                  <NavBar onOptionSelected={handleOptionSelected} />
+                  <UserList />
+                </>
+              }
+            />
+            <Route
+              path="/useradd"
+              element={
+                <>
+                  <NavBar onOptionSelected={handleOptionSelected} />
+                  <UserAdd />
+                </>
+              }
+            />
             <Route path="/login" element={<Login />} />
           </Routes>
         </Box>

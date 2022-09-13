@@ -12,13 +12,13 @@ export const PictureBox = styled(Box)`
   padding-right: 3px;
   padding-top: 3px;
   padding-bottom: 3px;
-  height: 150px;
-  width: 150px;
+  height: 130px;
+  width: 130px;
   background-color: #cbd2e9;
 `;
 
 export const PictureAvatar = styled(Avatar)`
   border-radius: 8px;
-  height: 150px;
-  width: 150px;
+  height: 130px;
+  width: 130px;
 `;

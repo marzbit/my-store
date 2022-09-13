@@ -1,6 +1,7 @@
 import { Anchor, Box, DropButton, Header, Image, Nav, Text } from 'grommet';
 import { Down } from 'grommet-icons';
 import React, { useContext, useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { AppContext } from '../context/AppContext';
 import {
   AvatarContainer,
@@ -33,10 +34,10 @@ const NavBar = ({ onOptionSelected }: any) => {
     if (btnProductsSelected) {
       return (
         <Box
-          height="25px"
+          height="30px"
           flex={false}
           background="secBrand"
-          pad={{ top: '2px', left: '180px' }}
+          pad={{ top: '6px', left: '180px' }}
         >
           <Box direction="row" gap="large">
             <Anchor
@@ -55,10 +56,10 @@ const NavBar = ({ onOptionSelected }: any) => {
     } else if (btnUsersSelected) {
       return (
         <Box
-          height="25px"
+          height="30px"
           flex={false}
           background="secBrand"
-          pad={{ top: '2px', left: '300px' }}
+          pad={{ top: '6px', left: '300px' }}
         >
           <Box direction="row" gap="large">
             <Anchor
@@ -85,14 +86,14 @@ const NavBar = ({ onOptionSelected }: any) => {
         gap="small"
       >
         <Anchor
-          label={<OptionText>Sign In</OptionText>}
+          label={<OptionText>SignIn</OptionText>}
           weight="normal"
-          onClick={() => handleSession('login')}
+          onClick={() => handleSession('signIn')}
         />
         <Anchor
-          label={<OptionText>Sign Out</OptionText>}
+          label={<OptionText>SignOut</OptionText>}
           weight="normal"
-          onClick={() => handleSession('logout')}
+          onClick={() => handleSession('signOut')}
         />
       </Box>
     );
@@ -110,7 +111,13 @@ const NavBar = ({ onOptionSelected }: any) => {
     }
   };
 
-  const handleSession = (option: any) => {};
+  const navigate = useNavigate();
+
+  const handleSession = (option: any) => {
+    if (option === 'signIn') {
+      navigate('/login');
+    }
+  };
 
   return (
     <Box gap="none">

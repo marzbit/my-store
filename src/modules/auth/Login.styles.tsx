@@ -4,7 +4,7 @@ import styled from 'styled-components';
 export const LoginContainer = styled(Box)`
   padding-left: 30%;
   padding-right: 30%;
-  padding-top: 2%;
+  padding-top: 5%;
   padding-bottom: 2%;
 `;
 

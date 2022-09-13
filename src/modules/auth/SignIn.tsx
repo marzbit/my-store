@@ -1,11 +1,15 @@
 import { Box, Button, Form, FormField, Text, TextInput } from 'grommet';
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { FormContainer } from './SignIn.styles';
 
 const SignIn = () => {
   const [value, setValue] = useState({});
 
+  const navigate = useNavigate();
+
   const handleSubmitSignIn = (values: any) => {
+    navigate('/productlist');
     console.log('submit values: ', values);
   };
 
@@ -26,13 +30,13 @@ const SignIn = () => {
             </Text>
             <FormField
               name="email"
-              required
-              validate={[
-                {
-                  regexp: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
-                  message: 'email, should be valid'
-                }
-              ]}
+              // required
+              // validate={[
+              //   {
+              //     regexp: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
+              //     message: 'email, should be valid'
+              //   }
+              // ]}
             >
               <TextInput name="email" placeholder="Email" />
             </FormField>
@@ -44,14 +48,14 @@ const SignIn = () => {
             </Text>
             <FormField
               name="password"
-              required
-              validate={[
-                (password: any) => {
-                  if (password && password.length === 1)
-                    return 'password, must be >1 character';
-                  return undefined;
-                }
-              ]}
+              // required
+              // validate={[
+              //   (password: any) => {
+              //     if (password && password.length === 1)
+              //       return 'password, must be >1 character';
+              //     return undefined;
+              //   }
+              // ]}
             >
               <TextInput name="password" placeholder="Password" />
             </FormField>
