@@ -25,17 +25,6 @@ const ProductEdit = () => {
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    let authToken = sessionStorage.getItem('Auth Token');
-
-    if (authToken) {
-      navigate('/productedit');
-    }
-    if (!authToken) {
-      navigate('/login');
-    }
-  }, []);
-
   const initialValues = {
     name: selectedProduct.name,
     description: selectedProduct.description,

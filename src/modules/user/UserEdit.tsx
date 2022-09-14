@@ -9,19 +9,6 @@ import { useNavigate } from 'react-router-dom';
 const UserEdit = ({ onSubmit }: any) => {
   const { selectedUser, setShowEditForm } = useContext(UserContext);
 
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    let authToken = sessionStorage.getItem('Auth Token');
-
-    if (authToken) {
-      navigate('/useredit');
-    }
-    if (!authToken) {
-      navigate('/login');
-    }
-  }, []);
-
   const initialValues = {
     userName: `${selectedUser.firstName} ${selectedUser.lastName}`,
     firstName: selectedUser.firstName,
