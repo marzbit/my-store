@@ -1,3 +1,4 @@
+// import axios from 'axios';
 import React, { useContext, useState } from 'react';
 import {
   Box,
@@ -17,17 +18,53 @@ import {
 } from './ProductEdit.styles';
 import { ProductContext } from '../../context/ProductContext';
 import Header from '../../components/Header';
+import Services from '../../api';
 
-const ProductEdit = ({ onSubmit }: any) => {
+const ProductEdit = () => {
   const { selectedProduct, setShowProdEditForm } = useContext(ProductContext);
 
   const initialValues = {
-    productName: selectedProduct.name,
+    name: selectedProduct.name,
     description: selectedProduct.description,
+    category: selectedProduct.category,
     price: selectedProduct.price
   };
 
   const [value, setValue] = useState(initialValues);
+
+  // const baseURL = 'http://localhost:5500/products';
+
+  const handleSubmitProductEdit = (values: any) => {
+    console.log('submit edit values: ', values);
+    const productEdited = {
+      name: values.name,
+      description: values.description,
+      category: values.category,
+      price: values.price,
+      picture: '//v2.grommet.io/assets/Wilderpeople_Ricky.jpg'
+    };
+
+    Services.ProductService.putProduct(selectedProduct._id, productEdited)
+      .then((response) => {
+        console.log(response);
+      })
+      .catch((error) => console.log(error));
+
+    setShowProdEditForm(false);
+
+    // axios
+    //   .put(`${baseURL}/${selectedProduct._id}`, {
+    //     name: values.name,
+    //     description: values.description,
+    //     category: values.category,
+    //     price: values.price,
+    //     picture: '//v2.grommet.io/assets/Wilderpeople_Ricky.jpg'
+    //   })
+    //   .then((response) => {
+    //     console.log(response);
+    //     setShowProdEditForm(false);
+    //   });
+  };
 
   return (
     <OuterModalContainer elevation="large">
@@ -50,7 +87,7 @@ const ProductEdit = ({ onSubmit }: any) => {
         <Form
           value={value}
           onReset={(event) => console.log(event)}
-          onSubmit={({ value }) => onSubmit(value)}
+          onSubmit={({ value }) => handleSubmitProductEdit(value)}
           onChange={(nextValue, { touched }) => {
             setValue(nextValue);
           }}
@@ -64,21 +101,21 @@ const ProductEdit = ({ onSubmit }: any) => {
               </Box>
               <Box>
                 <FormField
-                  name="productName"
+                  name="name"
                   required
                   validate={[
                     {
                       regexp: /^[a-z]/i,
                       message: 'name, only letters'
                     },
-                    (productName) => {
-                      if (productName && productName.length === 1)
+                    (name) => {
+                      if (name && name.length === 1)
                         return 'name, must be >1 character';
                       return undefined;
                     }
                   ]}
                 >
-                  <TextInput name="productName" placeholder="name" />
+                  <TextInput name="name" placeholder="Name" />
                 </FormField>
               </Box>
             </Box>
@@ -100,29 +137,41 @@ const ProductEdit = ({ onSubmit }: any) => {
                   }
                 ]}
               >
-                <TextArea name="description" placeholder="description" />
+                <TextArea name="description" placeholder="Description" />
               </FormField>
             </Box>
 
             <Box gap="xsmall">
-              <Box>
-                <Text>
-                  <strong>Price:</strong>
-                </Text>
-              </Box>
-              <Box>
-                <FormField
-                  name="price"
-                  required
-                  validate={[
-                    {
-                      regexp: /^[0-9]{1,11}$/,
-                      message: 'price, only numbers'
-                    }
-                  ]}
-                >
-                  <TextInput name="price" placeholder="price" />
-                </FormField>
+              <Box direction="row" gap="small">
+                <Box gap="xsmall" basis="50%">
+                  <Text>
+                    <strong>Category:</strong>
+                  </Text>
+                  <FormField name="category">
+                    <TextInput name="category" placeholder="Category" />
+                  </FormField>
+                </Box>
+                <Box gap="xsmall" basis="50%">
+                  {/* <Box> */}
+                  <Text>
+                    <strong>Price:</strong>
+                  </Text>
+                  {/* </Box> */}
+                  {/* <Box> */}
+                  <FormField
+                    name="price"
+                    required
+                    validate={[
+                      {
+                        regexp: /^[0-9]{1,11}$/,
+                        message: 'price, only numbers'
+                      }
+                    ]}
+                  >
+                    <TextInput name="price" placeholder="Price" />
+                  </FormField>
+                  {/* </Box> */}
+                </Box>
               </Box>
             </Box>
 

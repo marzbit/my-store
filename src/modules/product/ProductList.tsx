@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useEffect } from 'react';
 import { Box, DataTable, Layer, Text } from 'grommet';
 import { FormEdit, FormTrash } from 'grommet-icons';
 import {
@@ -10,14 +10,73 @@ import {
 import ProductEdit from './ProductEdit';
 import { ProductContext } from '../../context/ProductContext';
 import Header from '../../components/Header';
+import Services from '../../api';
+// import axios from 'axios';
 
 const ProductList = () => {
   const {
     productList,
+    setProductList,
     setSelectedProduct,
+    productToDelete,
+    setProductToDelete,
     showProdEditForm,
     setShowProdEditForm
   } = useContext(ProductContext);
+
+  useEffect(() => {
+    Services.ProductService.getProducts()
+      .then((data) => {
+        console.log('data ', data);
+        setProductList(data);
+      })
+      .catch((error) => console.log(error));
+  }, []);
+
+  const handleEditProduct = (product: any) => {
+    console.log('edit: ', product);
+    setSelectedProduct(product);
+    setShowProdEditForm(true);
+  };
+
+  // const baseURL = 'http://localhost:5500/products';
+
+  // useEffect(() => {
+  //   axios.get(baseURL).then((response) => {
+  //     setProductList(response.data);
+  //     console.log('productList response : ', response.data);
+  //   });
+  // }, []);
+
+  const handleDeleteProduct = (product: any) => {
+    console.log('delete: ', product);
+    const deleteOk = window.confirm(
+      `Product: ${product.name} - Are you sure of delete this item?`
+    );
+    if (deleteOk) {
+      setProductToDelete(product);
+    }
+  };
+
+  useEffect(() => {
+    console.log('productToDelete: ', productToDelete);
+    if (productToDelete._id !== '') {
+      Services.ProductService.deleteProduct(productToDelete._id)
+        .then((response) => {
+          console.log(response);
+        })
+        .catch((error) => console.log(error));
+    }
+  }, [productToDelete]);
+
+  // useEffect(() => {
+  //   console.log('productToDelete: ', productToDelete);
+  //   if (productToDelete._id !== '') {
+  //     axios.delete(`${baseURL}/${productToDelete._id}`).then((response) => {
+  //       console.log(response);
+  //     });
+  //   }
+  // }, [productToDelete]);
 
   const headerColumns = [
     {
@@ -46,6 +105,14 @@ const ProductList = () => {
       )
     },
     {
+      property: 'category',
+      header: (
+        <Text>
+          <strong>Category</strong>
+        </Text>
+      )
+    },
+    {
       property: 'price',
       header: (
         <Text>
@@ -63,21 +130,6 @@ const ProductList = () => {
     }
   ];
 
-  const handleEditProduct = (product: any) => {
-    console.log('edit: ', product);
-    setSelectedProduct(product);
-    setShowProdEditForm(true);
-  };
-
-  const handleDeleteProduct = (product: any) => {
-    console.log('delete: ', product);
-  };
-
-  const handleSubmitProductEdit = (values: any) => {
-    console.log('submit values: ', values);
-    setShowProdEditForm(false);
-  };
-
   return (
     <>
       {showProdEditForm && (
@@ -86,7 +138,7 @@ const ProductList = () => {
           onEsc={() => setShowProdEditForm(false)}
           onClickOutside={() => setShowProdEditForm(false)}
         >
-          <ProductEdit onSubmit={handleSubmitProductEdit} />
+          <ProductEdit />
         </Layer>
       )}
 
@@ -112,7 +164,8 @@ const ProductList = () => {
                 ),
                 name: item.name,
                 description: item.description,
-                price: `${item.price} ${item.currency}`,
+                category: item.category,
+                price: `${item.price} USD`,
                 options: (
                   <Box direction="row">
                     <Box pad={{ right: 'small' }}>

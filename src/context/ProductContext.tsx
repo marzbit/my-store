@@ -2,14 +2,12 @@ import { createContext, useState, Context } from 'react';
 import products from '../modules/product/products.json';
 
 interface ProductType {
-  id: string;
+  _id: string;
   name: string;
-  brand: string;
   category: string;
   picture: string;
   description: string;
   price: number;
-  currency: string;
 }
 
 interface ProductContextType {
@@ -17,19 +15,19 @@ interface ProductContextType {
   setSelectedProduct: any;
   productList: Array<ProductType>;
   setProductList: any;
+  productToDelete: ProductType;
+  setProductToDelete: any;
   showProdEditForm: any;
   setShowProdEditForm: any;
 }
 
 const initialSelectedProduct = {
-  id: '',
+  _id: '',
   name: '',
-  brand: '',
   category: '',
   picture: '',
   description: '',
-  price: 0,
-  currency: ''
+  price: 0
 };
 
 const initialProductList = products;
@@ -39,6 +37,8 @@ export const ProductContext: Context<ProductContextType> = createContext({
   setSelectedProduct: (selectedProduct: ProductType) => {},
   productList: initialProductList,
   setProductList: (productList: Array<ProductType>) => {},
+  productToDelete: initialSelectedProduct,
+  setProductToDelete: (productToDelete: ProductType) => {},
   showProdEditForm: false,
   setShowProdEditForm: (showProdEditForm: boolean) => {}
 });
@@ -49,6 +49,9 @@ export const ProductProvider = ({ children }: any) => {
   );
   const [showProdEditForm, setShowProdEditForm] = useState(false);
   const [productList, setProductList] = useState(initialProductList);
+  const [productToDelete, setProductToDelete] = useState(
+    initialSelectedProduct
+  );
 
   return (
     <ProductContext.Provider
@@ -57,6 +60,8 @@ export const ProductProvider = ({ children }: any) => {
         setSelectedProduct,
         productList,
         setProductList,
+        productToDelete,
+        setProductToDelete,
         showProdEditForm,
         setShowProdEditForm
       }}
