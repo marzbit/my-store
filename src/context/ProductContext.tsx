@@ -1,5 +1,5 @@
 import { createContext, useState, Context } from 'react';
-import products from '../modules/product/products.json';
+// import products from '../modules/product/products.json';
 
 interface ProductType {
   _id: string;
@@ -30,7 +30,7 @@ const initialSelectedProduct = {
   price: 0
 };
 
-const initialProductList = products;
+const initialProductList: Array<ProductType> = [];
 
 export const ProductContext: Context<ProductContextType> = createContext({
   selectedProduct: initialSelectedProduct,

@@ -18,12 +18,10 @@ import {
 import { ProductContext } from '../../context/ProductContext';
 import Header from '../../components/Header';
 import Services from '../../api';
-import { useNavigate } from 'react-router-dom';
 
 const ProductEdit = () => {
-  const { selectedProduct, setShowProdEditForm } = useContext(ProductContext);
-
-  const navigate = useNavigate();
+  const { selectedProduct, setShowProdEditForm, productList, setProductList } =
+    useContext(ProductContext);
 
   const initialValues = {
     name: selectedProduct.name,
@@ -46,7 +44,21 @@ const ProductEdit = () => {
 
     Services.ProductService.putProduct(selectedProduct._id, productEdited)
       .then((response) => {
-        console.log(response);
+        // console.log('response: ', response);
+        let indexFound = null;
+        productList.forEach((product, idx) => {
+          if (product._id === selectedProduct._id) {
+            console.log('inside if');
+            indexFound = idx;
+            console.log('indexFound: ', indexFound);
+          }
+        });
+        if (indexFound !== null) {
+          let newList = Object.assign([], productList, {
+            [indexFound]: response
+          });
+          setProductList(newList);
+        }
       })
       .catch((error) => console.log(error));
 
