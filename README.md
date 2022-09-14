@@ -90,15 +90,15 @@ It shows a login form that allows SignIn or Register using the Firebase authenti
 
 After login into the app, it shows the product list with the options to edit or delete the items.
 
-![Login](./info/my-store-list.png.png)
+![List](./info/my-store-list.png.png)
 
-![Login](./info/my-store-edit.png.png)
+![Edit](./info/my-store-edit.png.png)
 
 3. ### Add Products
 
 Choose the Navbar's "Product Add" option to show to the Add product form.
 
-![Login](./info/my-store-add.png)
+![Add](./info/my-store-add.png)
 
 ## Postman collection
 
