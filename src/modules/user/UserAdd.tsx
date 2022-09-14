@@ -1,10 +1,24 @@
 import { Box, Button, Form, FormField, Select, Text, TextInput } from 'grommet';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Header from '../../components/Header';
 import { FormContainer, UserAddContainer } from './UserAdd.styles';
 
 const UserAdd = () => {
   const [value, setValue] = useState({});
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let authToken = sessionStorage.getItem('Auth Token');
+
+    if (authToken) {
+      navigate('/useradd');
+    }
+    if (!authToken) {
+      navigate('/login');
+    }
+  }, []);
 
   const userRoles = ['User', 'Admin'];
 

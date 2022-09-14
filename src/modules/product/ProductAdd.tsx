@@ -1,4 +1,3 @@
-// import axios from 'axios';
 import {
   Box,
   Button,
@@ -9,7 +8,7 @@ import {
   TextArea,
   TextInput
 } from 'grommet';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Header from '../../components/Header';
 import {
   FormContainer,
@@ -18,11 +17,23 @@ import {
   ProdAddContainer
 } from './ProductAdd.styles';
 import Services from '../../api';
+import { useNavigate } from 'react-router-dom';
 
 const ProductAdd = () => {
   const [value, setValue] = useState({});
 
-  // const baseURL = 'http://localhost:5500/products';
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let authToken = sessionStorage.getItem('Auth Token');
+
+    if (authToken) {
+      navigate('/productadd');
+    }
+    if (!authToken) {
+      navigate('/login');
+    }
+  }, []);
 
   const handleSubmitProductAdd = (values: any) => {
     console.log('submit values: ', values);
@@ -38,18 +49,6 @@ const ProductAdd = () => {
         console.log(response);
       })
       .catch((error) => console.log(error));
-
-    // axios
-    //   .post(baseURL, {
-    //     name: values.name,
-    //     description: values.description,
-    //     category: values.category,
-    //     price: values.price,
-    //     picture: '//v2.grommet.io/assets/Wilderpeople_Ricky.jpg'
-    //   })
-    //   .then((response) => {
-    //     console.log(response);
-    //   });
   };
 
   return (
@@ -124,12 +123,9 @@ const ProductAdd = () => {
                   </FormField>
                 </Box>
                 <Box gap="xsmall" basis="50%">
-                  {/* <Box> */}
                   <Text>
                     <strong>Price:</strong>
                   </Text>
-                  {/* </Box> */}
-                  {/* <Box> */}
                   <FormField
                     name="price"
                     required
@@ -142,7 +138,6 @@ const ProductAdd = () => {
                   >
                     <TextInput name="price" placeholder="Price" />
                   </FormField>
-                  {/* </Box> */}
                 </Box>
               </Box>
             </Box>

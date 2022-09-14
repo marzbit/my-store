@@ -11,7 +11,7 @@ import ProductEdit from './ProductEdit';
 import { ProductContext } from '../../context/ProductContext';
 import Header from '../../components/Header';
 import Services from '../../api';
-// import axios from 'axios';
+import { useNavigate } from 'react-router-dom';
 
 const ProductList = () => {
   const {
@@ -24,13 +24,23 @@ const ProductList = () => {
     setShowProdEditForm
   } = useContext(ProductContext);
 
+  const navigate = useNavigate();
+
   useEffect(() => {
-    Services.ProductService.getProducts()
-      .then((data) => {
-        console.log('data ', data);
-        setProductList(data);
-      })
-      .catch((error) => console.log(error));
+    let authToken = sessionStorage.getItem('Auth Token');
+
+    if (authToken) {
+      navigate('/productlist');
+      Services.ProductService.getProducts()
+        .then((data) => {
+          console.log('data ', data);
+          setProductList(data);
+        })
+        .catch((error) => console.log(error));
+    }
+    if (!authToken) {
+      navigate('/login');
+    }
   }, []);
 
   const handleEditProduct = (product: any) => {
@@ -38,15 +48,6 @@ const ProductList = () => {
     setSelectedProduct(product);
     setShowProdEditForm(true);
   };
-
-  // const baseURL = 'http://localhost:5500/products';
-
-  // useEffect(() => {
-  //   axios.get(baseURL).then((response) => {
-  //     setProductList(response.data);
-  //     console.log('productList response : ', response.data);
-  //   });
-  // }, []);
 
   const handleDeleteProduct = (product: any) => {
     console.log('delete: ', product);
@@ -68,15 +69,6 @@ const ProductList = () => {
         .catch((error) => console.log(error));
     }
   }, [productToDelete]);
-
-  // useEffect(() => {
-  //   console.log('productToDelete: ', productToDelete);
-  //   if (productToDelete._id !== '') {
-  //     axios.delete(`${baseURL}/${productToDelete._id}`).then((response) => {
-  //       console.log(response);
-  //     });
-  //   }
-  // }, [productToDelete]);
 
   const headerColumns = [
     {

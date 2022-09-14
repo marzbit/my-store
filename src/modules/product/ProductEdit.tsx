@@ -1,5 +1,4 @@
-// import axios from 'axios';
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
   Box,
   Button,
@@ -19,9 +18,23 @@ import {
 import { ProductContext } from '../../context/ProductContext';
 import Header from '../../components/Header';
 import Services from '../../api';
+import { useNavigate } from 'react-router-dom';
 
 const ProductEdit = () => {
   const { selectedProduct, setShowProdEditForm } = useContext(ProductContext);
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let authToken = sessionStorage.getItem('Auth Token');
+
+    if (authToken) {
+      navigate('/productedit');
+    }
+    if (!authToken) {
+      navigate('/login');
+    }
+  }, []);
 
   const initialValues = {
     name: selectedProduct.name,
@@ -31,8 +44,6 @@ const ProductEdit = () => {
   };
 
   const [value, setValue] = useState(initialValues);
-
-  // const baseURL = 'http://localhost:5500/products';
 
   const handleSubmitProductEdit = (values: any) => {
     console.log('submit edit values: ', values);
@@ -51,19 +62,6 @@ const ProductEdit = () => {
       .catch((error) => console.log(error));
 
     setShowProdEditForm(false);
-
-    // axios
-    //   .put(`${baseURL}/${selectedProduct._id}`, {
-    //     name: values.name,
-    //     description: values.description,
-    //     category: values.category,
-    //     price: values.price,
-    //     picture: '//v2.grommet.io/assets/Wilderpeople_Ricky.jpg'
-    //   })
-    //   .then((response) => {
-    //     console.log(response);
-    //     setShowProdEditForm(false);
-    //   });
   };
 
   return (
@@ -152,12 +150,9 @@ const ProductEdit = () => {
                   </FormField>
                 </Box>
                 <Box gap="xsmall" basis="50%">
-                  {/* <Box> */}
                   <Text>
                     <strong>Price:</strong>
                   </Text>
-                  {/* </Box> */}
-                  {/* <Box> */}
                   <FormField
                     name="price"
                     required
@@ -170,7 +165,6 @@ const ProductEdit = () => {
                   >
                     <TextInput name="price" placeholder="Price" />
                   </FormField>
-                  {/* </Box> */}
                 </Box>
               </Box>
             </Box>

@@ -1,12 +1,26 @@
-import React, { useContext, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import { Box, Button, Form, FormField, Select, Text, TextInput } from 'grommet';
 import { OuterModalContainer } from './UserEdit.styles';
 import { UserContext } from '../../context/UserContext';
 import { FormClose } from 'grommet-icons';
 import Header from '../../components/Header';
+import { useNavigate } from 'react-router-dom';
 
 const UserEdit = ({ onSubmit }: any) => {
   const { selectedUser, setShowEditForm } = useContext(UserContext);
+
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    let authToken = sessionStorage.getItem('Auth Token');
+
+    if (authToken) {
+      navigate('/useredit');
+    }
+    if (!authToken) {
+      navigate('/login');
+    }
+  }, []);
 
   const initialValues = {
     userName: `${selectedUser.firstName} ${selectedUser.lastName}`,

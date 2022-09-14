@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Box, Grommet } from 'grommet';
 import { theme } from './theme';
 import NavBar from './components/NavBar';
@@ -8,9 +8,20 @@ import Login from './modules/auth/Login';
 import ProductAdd from './modules/product/ProductAdd';
 import UserList from './modules/user/UserList';
 import UserAdd from './modules/user/UserAdd';
+import { app } from './firebase-config';
 
 function App() {
+  const iniFirebase = app;
+
   let navigate = useNavigate();
+
+  useEffect(() => {
+    let authToken = sessionStorage.getItem('Auth Token');
+
+    if (authToken) {
+      navigate('/productlist');
+    }
+  }, []);
 
   const handleOptionSelected = (option: any) => {
     console.log('Selected: ', option);

@@ -86,14 +86,9 @@ const NavBar = ({ onOptionSelected }: any) => {
         gap="small"
       >
         <Anchor
-          label={<OptionText>SignIn</OptionText>}
-          weight="normal"
-          onClick={() => handleSession('signIn')}
-        />
-        <Anchor
           label={<OptionText>SignOut</OptionText>}
           weight="normal"
-          onClick={() => handleSession('signOut')}
+          onClick={() => handleSignOut()}
         />
       </Box>
     );
@@ -113,10 +108,9 @@ const NavBar = ({ onOptionSelected }: any) => {
 
   const navigate = useNavigate();
 
-  const handleSession = (option: any) => {
-    if (option === 'signIn') {
-      navigate('/login');
-    }
+  const handleSignOut = () => {
+    sessionStorage.removeItem('Auth Token');
+    navigate('/login');
   };
 
   return (
@@ -161,7 +155,8 @@ const NavBar = ({ onOptionSelected }: any) => {
               <AvatarContainer src={loggedUser.avatar} />
               <Box direction="column" align="start">
                 <Text size="15px">
-                  {loggedUser.firstName} {loggedUser.lastName}
+                  {/* {loggedUser.firstName} {loggedUser.lastName} */}
+                  {loggedUser.email}
                 </Text>
                 <Text size="12px" weight="bold">
                   {loggedUser.role}
