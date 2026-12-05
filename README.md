@@ -7,11 +7,7 @@ Also, it has an authentication using the Firebase service.
 
 ### Frontend (my-store)
 
-(https://github.com/mestri/my-store)
-
 ### Backend (my-store-backend)
-
-(https://github.com/mestri/my-store-backend)
 
 ## Stack
 
@@ -105,13 +101,3 @@ Choose the Navbar's "Product Add" option to show to the Add product form.
 All the postman collection is in the project:
 
 [Postman collection](./info/challenge.postman_collection.json)
-
-## Apps deployed
-
-1. ### Frontend (my-store)
-
-[my-store](https://6321e016184cd5008c493d80--my-store-frontend.netlify.app/)
-
-2. ### Backend (my-store-backend)
-
-[my-store-backend](https://my-store-challenge.herokuapp.com/)
